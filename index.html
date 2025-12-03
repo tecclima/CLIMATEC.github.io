@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clima Ahora • Mi App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="map-style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>🌤️ Clima Ahora</h1>
+
+    <!-- Navegación por pestañas -->
+    <div class="tabs">
+      <button class="tab-button active" data-tab="search">🔍 Buscar Ciudad</button>
+      <button class="tab-button" data-tab="map">🌍 Mapa Mundial</button>
+    </div>
+
+    <!-- Pestaña de Búsqueda -->
+    <div id="search-tab" class="tab-content active">
+      <div class="controls">
+        <input id="cityInput" placeholder="Buscar ciudad (ej. Ciudad de México)" />
+        <button id="searchBtn">Buscar</button>
+        <button id="locBtn">📍 Mi Ubicación</button>
+      </div>
+
+      <section id="weatherCard" class="card hidden">
+        <div class="top">
+          <div>
+            <h2 id="locationName">—</h2>
+            <p id="localTime">—</p>
+          </div>
+          <div class="temp">
+            <div id="tempValue">--°C</div>
+            <div id="weatherIcon" role="img" aria-label="Icono del clima actual">🌤️</div>
+          </div>
+        </div>
+
+        <div class="details">
+          <p><strong>Condición:</strong> <span id="condition">—</span></p>
+          <p><strong>Viento:</strong> <span id="wind">—</span></p>
+          <p><strong>Dirección:</strong> <span id="windDir">—</span></p>
+          <p><strong>Humedad:</strong> <span id="humidity">—</span></p>
+          <p><strong>Coordenadas:</strong> <span id="coords">—</span></p>
+        </div>
+      </section>
+
+      <section id="forecastSection" class="card hidden">
+        <h3>📅 Pronóstico 7 Días</h3>
+        <div id="dailyForecasts" class="forecast-list"></div>
+      </section>
+    </div>
+
+    <!-- Pestaña del Mapa -->
+    <div id="map-tab" class="tab-content">
+      <div class="map-controls">
+        <input type="text" id="mapSearchInput" placeholder="Buscar ciudad en el mapa...">
+        <button id="mapSearchBtn">🔍</button>
+        <button id="mapLocBtn">📍 Mi Ubicación</button>
+      </div>
+      
+      <div id="worldMap"></div>
+      
+      <div class="map-sidebar">
+        <div class="map-weather-info">
+          <h3>🌤️ Clima en el Mapa</h3>
+          <div id="mapWeatherDisplay">
+            <div class="loading">Haz clic en cualquier lugar del mapa</div>
+          </div>
+        </div>
+        
+        <div class="cities-list">
+          <h4>🏙️ Ciudades Principales</h4>
+          <div id="citiesContainer"></div>
+        </div>
+
+        <!-- LEYENDA DE ICONOS DEL CLIMA -->
+        <div class="weather-legend">
+          <div class="weather-legend-item">
+            <div class="weather-legend-icon">☀️</div>
+            <span>Sol</span>
+          </div>
+          <div class="weather-legend-item">
+            <div class="weather-legend-icon">⛅</div>
+            <span>Parc. Nublado</span>
+          </div>
+          <div class="weather-legend-item">
+            <div class="weather-legend-icon">☁️</div>
+            <span>Nublado</span>
+          </div>
+          <div class="weather-legend-item">
+            <div class="weather-legend-icon">🌧️</div>
+            <span>Lluvia</span>
+          </div>
+          <div class="weather-legend-item">
+            <div class="weather-legend-icon">⛈️</div>
+            <span>Tormenta</span>
+          </div>
+          <div class="weather-legend-item">
+            <div class="weather-legend-icon">❄️</div>
+            <span>Nieve</span>
+          </div>
+          <div class="weather-legend-item">
+            <div class="weather-legend-icon">🌫️</div>
+            <span>Niebla</span>
+          </div>
+          <div class="weather-legend-item">
+            <div class="weather-legend-icon">🌡️</div>
+            <span>Frío</span>
+          </div>
+        </div>
+
+        <!-- LEYENDA DE TEMPERATURAS -->
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-color legend-hot"></div>
+            <span>Caliente</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color legend-warm"></div>
+            <span>Cálido</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color legend-mild"></div>
+            <span>Templado</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color legend-cool"></div>
+            <span>Fresco</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <p id="msg" class="msg"></p>
+    
+    <footer>
+      <p>Hecho con ❤️ para GitHub Pages • Usa HTTPS/SSL</p>
+      <p class="api-credit">Datos proporcionados por Open-Meteo API</p>
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+  <script src="map-script.js"></script>
+</body>
+</html>
